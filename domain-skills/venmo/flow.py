@@ -59,6 +59,10 @@ the click went through but the note was not found (check by hand).
      throttling, NOT a logged-out session and NOT a broken selector. Retrying
      extends the block. Call check_rate_limited() and stop; wait several
      minutes before the next attempt, and keep batches small.
+     MEASURED 2026-10-04 (10 requests sent): about 3 sends per window, even
+     with 60 s between them. Any extra page load, such as an /incomplete
+     dedupe or verify, counts against the same budget. A 15-minute wait
+     cleared the block every time. So send batches of 3 or fewer, 15 min apart.
  10. ensure_foreground() used to switch_tab(tabs[0]) — an arbitrary tab, on
      2026-10-03 Tem's Notion agent settings. Clicks went nowhere AND the flow
      could navigate a tab Tem was using. The flow now opens its own tab
